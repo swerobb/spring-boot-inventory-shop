@@ -19,14 +19,32 @@
         Line 57 changed h2 heading to "Sneakers" 
 
 
-### SECTION  D NOTES 
-D. Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.
+###
+    SECTION  D NOTES 
+*D. Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.*
+    
+    FIlE NAMES
+        about.html
+        mainscreen.html
+        AboutController.java
+    
+    LINE NUMBERS
+        1 - 26 on about.html
+        95-99 on mainscreen.html
+        1-13 on AboutController.java
+        
+    
+    CHANGES MADE
+         In path /main/resources/templates I created an about.html file
+         On lines 21-23 on the about page I added a nav buton to redirect back to the main screen
+         On lines 95-99 on the main screen I added a nav button that redirects to the about page
+         In path /src/main/java/controllers I created AboutController file to handle the about page
+### 
+SECTION  E NOTES 
 
+*E. Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.*
 
-### SECTION  E NOTES 
-E. Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
-
-Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part.
+*Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part.*
 
 
 ### SECTION  F NOTES 
