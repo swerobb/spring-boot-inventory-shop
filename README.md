@@ -40,11 +40,23 @@
          On lines 95-99 on the main screen I added a nav button that redirects to the about page
          In path /src/main/java/controllers I created AboutController file to handle the about page
 ### 
-SECTION  E NOTES 
+    SECTION  E NOTES 
 
 *E. Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.*
 
 *Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part.*
+
+    FILE NAME
+        BootStrapData.java
+
+    LINE NUMBERS
+        44-127 on BootStrapData.java
+
+    CHANGES MADE
+        On line 43 added an if statement to check if the partRepository and productRepository are empty before adding sample inventory
+        On lines 45-79 created instances of the OutsourcedPart class, representing sneaker accessories
+        On lines 82-118 created instances of the Product class, represents sneaker products
+        On line 112 I created a print statement to the console to verify the inventory was added to the database
 
 
 ### SECTION  F NOTES 
@@ -60,6 +72,7 @@ G.  Modify the parts to track maximum and minimum inventory by doing the followi
 •  Add to the In housePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
 •  Rename the file the persistent storage is saved to.
 •  Modify the code to enforce that the inventory is between or at the minimum and maximum value.
+
 
 ### SECTION H NOTES
 H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
