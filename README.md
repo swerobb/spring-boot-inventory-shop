@@ -61,11 +61,22 @@
 
 ### SECTION  F NOTES 
 F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
-•  The “Buy Now” button must be next to the buttons that update and delete products.
-•  The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
-•  Display a message that indicates the success or failure of a purchase.
+- The “Buy Now” button must be next to the buttons that update and delete products.
+- The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
+- Display a message that indicates the success or failure of a purchase. 
+    
 
+        FILE NAME
+            mainscreen.html
 
+        LINE NUMBERS
+            91-94 on mainscreen.html
+
+        CHANGES MADE
+            Added "Buy Now" button that will work for each product
+            
+
+### SECTION  G NOTES
 G.  Modify the parts to track maximum and minimum inventory by doing the following:
 •  Add additional fields to the part entity for maximum and minimum inventory.
 •  Modify the sample inventory to include the maximum and minimum fields.
