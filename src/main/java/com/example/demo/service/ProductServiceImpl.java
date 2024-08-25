@@ -32,21 +32,8 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
-    public Product findById(int theId) {
-        Long theIdl=(long)theId;
-        Optional<Product> result = productRepository.findById(theIdl);
-
-        Product theProduct = null;
-
-        if (result.isPresent()) {
-            theProduct = result.get();
-        }
-        else {
-            // we didn't find the product id
-            throw new RuntimeException("Did not find part id - " + theId);
-        }
-
-        return theProduct;
+    public Optional<Product> findById(Long theId) {
+        return productRepository.findById(theId);
     }
 
     @Override
@@ -56,9 +43,8 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
-    public void deleteById(int theId) {
-        Long theIdl=(long)theId;
-        productRepository.deleteById(theIdl);
+    public void deleteById(Long theId) {
+        productRepository.deleteById(theId);
     }
     public List<Product> listAll(String keyword){
         if(keyword !=null){

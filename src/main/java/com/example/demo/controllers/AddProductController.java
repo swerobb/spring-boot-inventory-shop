@@ -56,7 +56,7 @@ public class AddProductController {
             ProductService productService = context.getBean(ProductServiceImpl.class);
             Product product2 = new Product();
             try {
-                product2 = productService.findById((int) product.getId());
+                product2 = productService.findById( product.getId()).orElse(null);
             } catch (Exception e) {
                 System.out.println("Error Message " + e.getMessage());
             }
@@ -75,7 +75,7 @@ public class AddProductController {
         else {
             ProductService repo = context.getBean(ProductServiceImpl.class);
             if(product.getId()!=0) {
-                Product product2 = repo.findById((int) product.getId());
+                Product product2 = repo.findById( product.getId()).orElse(null);
                 PartService partService1 = context.getBean(PartServiceImpl.class);
                 if(product.getInv()- product2.getInv()>0) {
                     for (Part p : product2.getParts()) {
@@ -94,10 +94,10 @@ public class AddProductController {
     }
 
     @GetMapping("/showProductFormForUpdate")
-    public String showProductFormForUpdate(@RequestParam("productID") int theId, Model theModel) {
+    public String showProductFormForUpdate(@RequestParam("productID") Long theId, Model theModel) {
         theModel.addAttribute("parts", partService.findAll());
         ProductService repo = context.getBean(ProductServiceImpl.class);
-        Product theProduct = repo.findById(theId);
+        Product theProduct = repo.findById(theId).orElse(null);
         product1=theProduct;
     //    this.product=product;
         //set the employ as a model attibute to prepopulate the form
@@ -113,9 +113,9 @@ public class AddProductController {
     }
 
     @GetMapping("/deleteproduct")
-    public String deleteProduct(@RequestParam("productID") int theId, Model theModel) {
+    public String deleteProduct(@RequestParam("productID") Long theId, Model theModel) {
         ProductService productService = context.getBean(ProductServiceImpl.class);
-        Product product2=productService.findById(theId);
+        Product product2=productService.findById(theId).orElse(null);
         for(Part part:product2.getParts()){
             part.getProducts().remove(product2);
             partService.save(part);
@@ -133,7 +133,7 @@ public class AddProductController {
 // make the add and remove buttons work
 
     @GetMapping("/associatepart")
-    public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel){
+    public String associatePart(@Valid @RequestParam("partID") Long theID, Model theModel){
     //    theModel.addAttribute("product", product);
     //    Product product1=new Product();
         if (product1.getName()==null) {
@@ -156,7 +156,7 @@ public class AddProductController {
  //        return "confirmationassocpart";
     }
     @GetMapping("/removepart")
-    public String removePart(@RequestParam("partID") int theID, Model theModel){
+    public String removePart(@RequestParam("partID") Long theID, Model theModel){
         theModel.addAttribute("product", product);
       //  Product product1=new Product();
         product1.getParts().remove(partService.findById(theID));

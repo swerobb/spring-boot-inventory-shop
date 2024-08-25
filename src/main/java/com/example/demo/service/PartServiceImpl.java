@@ -28,7 +28,7 @@ public class PartServiceImpl implements PartService{
 
     @Override
     public List<Part> findAll() {
-        return (List<Part>) partRepository.findAll();
+            return (List<Part>) partRepository.findAll();
     }
     public List<Part> listAll(String keyword){
         if(keyword !=null){
@@ -37,7 +37,7 @@ public class PartServiceImpl implements PartService{
         return (List<Part>) partRepository.findAll();
     }
     @Override
-    public Part findById(int theId) {
+    public Part findById(Long theId) {
         Long theIdl=(long)theId;
         Optional<Part> result = partRepository.findById(theIdl);
 
@@ -61,7 +61,7 @@ public class PartServiceImpl implements PartService{
     }
 
     @Override
-    public void deleteById(int theId) {
+    public void deleteById(Long theId) {
         Long theIdl=(long)theId;
         partRepository.deleteById(theIdl);
     }

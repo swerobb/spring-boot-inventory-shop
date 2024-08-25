@@ -4,6 +4,7 @@ import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  *
@@ -13,9 +14,9 @@ import java.util.List;
  */
 public interface ProductService {
     public List<Product> findAll();
-    public Product findById(int theId);
+    public Optional<Product> findById(Long theId);
     public void save (Product theProduct);
-    public void deleteById(int theId);
+    public void deleteById(Long theId);
     public List<Product> listAll(String keyword);
 
 }

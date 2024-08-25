@@ -1,8 +1,11 @@
 # READ ME FILE FOR D287 JAVA FRAMEWORKS PROJECT
 
-    SECTION C NOTES
+    SECTION C 
 *C. Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.*
 *Note: Do not remove any elements that were included in the screen. You may add any additional elements you would like or any images, colors, and styles, although it is not required.*
+
+             
+           SECTION C NOTES
 
     FILE NAME   
         mainscreen.html
@@ -20,9 +23,11 @@
 
 
 ###
-    SECTION  D NOTES 
+    SECTION  D 
 *D. Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.*
-    
+
+           SECTION D NOTES
+
     FIlE NAMES
         about.html
         mainscreen.html
@@ -40,40 +45,116 @@
          On lines 95-99 on the main screen I added a nav button that redirects to the about page
          In path /src/main/java/controllers I created AboutController file to handle the about page
 ### 
-    SECTION  E NOTES 
+    SECTION  E 
 
 *E. Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.*
 
 *Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part.*
+    
+            SECTION E NOTES
 
     FILE NAME
-        BootStrapData.java
+          BootStrapData.java
 
     LINE NUMBERS
-        44-127 on BootStrapData.java
+          44-127 on BootStrapData.java
 
     CHANGES MADE
-        On line 43 added an if statement to check if the partRepository and productRepository are empty before adding sample inventory
-        On lines 45-79 created instances of the OutsourcedPart class, representing sneaker accessories
-        On lines 82-118 created instances of the Product class, represents sneaker products
-        On line 112 I created a print statement to the console to verify the inventory was added to the database
+          On line 43 added an if statement to check if the partRepository and productRepository are empty before adding sample inventory
+          On lines 45-79 created instances of the OutsourcedPart class, representing sneaker accessories
+          On lines 82-118 created instances of the Product class, represents sneaker products
+          On line 112 I created a print statement to the console to verify the inventory was added to the database
 
 
-### SECTION  F NOTES 
-F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
-- The “Buy Now” button must be next to the buttons that update and delete products.
-- The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
-- Display a message that indicates the success or failure of a purchase. 
+###
+    SECTION  F NOTES 
+
+*F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:*
+
+*- The “Buy Now” button must be next to the buttons that update and delete products.*
+
+*- The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.*
+
+*- Display a message that indicates the success or failure of a purchase.*
     
+               SECTION F NOTES
 
-        FILE NAME
+        FILE NAMES
+            AddPartController.java
+            AddProductController.java
+            EnufPartsValidator.java
             mainscreen.html
+            MainScreenController.java
+            PartService.java
+            PartServiceImpl.java
+            PriceProductValidator.java
+            ProductService.java
+            ProductServiceImpl.java
+            
+            
 
         LINE NUMBERS
-            91-94 on mainscreen.html
+            15,91-94 on mainscreen.html
+            58-82 on MainScreenController.java
+            16, 18 on ProductService.java
+            32, 44 on ProductServiceImpl.java
 
         CHANGES MADE
-            Added "Buy Now" button that will work for each product
+            *In AddPartController.java
+                On line 56 I changed the 'findById' method to use 'Long'/ swapped the use of int data type for long data type 
+            
+            *In AddProductController.java
+                On line 59 updated the method call to remove a cast to 'int' and added .orElse(null) for support to 'Optional'
+                On line 78 updated the method call to remove a cast to 'int' and added .orElse(null) for support to 'Optional'
+                On line 97 updated the parameter in this method to change the data type from 'int' to 'Long'
+                On line 100 added .orElse(null) for support to 'Optional'
+                On line 116 updated the parameter in this method to change the data type from 'int' to 'Long'
+                On line 118 On line 100 added .orElse(null) for support to 'Optional'
+                On line 136 updated the parameter in this method to change the data type from 'int' to 'Long'
+                On line 159 updated the parameter in this method to change the data type from 'int' to 'Long'
+            
+            *In EnufPartsValidator.java
+                On line 34 updated EnufPartsValidator class to use Long instead of int for product IDs and added .orElse(null) to handle 'Optional'
+
+            *In mainscreen.html 
+                On line 24-26 added a bootstrap alert box that will show success or failure of each product purchase
+                On lines 91-94 Added "Buy Now" button that will work for each product
+
+            *In MainScreenController.java
+                On line 13 imported the 'PostMapping' annotation to map HTTP POST requests 
+                On line 14 imported the 'RequestParam' annotation to extract and bind web request parameters
+                On line 15 imported the 'RedirectAttributes' interface to manages attributes during redirects
+                On line 19 imported the 'Optional' class to handle absent values
+                On line 60-84 created a controller method to check if product exist and has available inventory
+                On line 61 passed in new parameter "RedirectAttributes" in method signature 
+                On line 62 check if product is present
+                On line 64-69 check inventory and process the purchase by decrementing, updating and printing success message
+                On line 70-72 check for out of stock occurances, print message if product is out of stock
+                On line 72,75,79 changed theModel.addAttribute to redirectAttributes.addFlashAttribute
+                On line 77-80 handled for product not being found in database and print message
+                On line 83 redirect back to the main screen displaying updated product information
+
+            *In PartService.java
+                On line 16 updated the 'findById'methods parameter to accept 'Long' and not 'int'
+                On line 18 updated the 'deleteById'methods parameter to accept 'Long' and not 'int'
+
+            *In PartServiceImpl.java
+                On line 40 updated the 'findById'methods parameter to accept 'Long' and not 'int'
+                On line 64 updated the 'deleteById'methods parameter to accept 'Long' and not 'int' 
+
+            *In ProductPriceValidator.java
+                On line 40 updated the method call to remove a cast to 'int' and added .orElse(null) for support to 'Optional'
+
+            *In ProductService.java
+                On line 7 imported 'Optional' class 
+                On line 17 I changed the return type from Product to Optional<Product> and the parameter type was changed from int to Long
+                On line 19 I changed the parameter type of the 'deleteById' method from int to Long
+            
+            *In ProductServiceImpl.java
+                On line 35 simplified the 'findById' method by updating it to return an 'Optional<Product>' and accept a Long parameter
+                On line 46 the deleteById methods parameter was updated to accept a Long and removed the cast from int to Long 
+            
+            
             
 
 ### SECTION  G NOTES

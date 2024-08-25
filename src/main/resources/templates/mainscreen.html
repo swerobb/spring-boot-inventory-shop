@@ -20,6 +20,10 @@
 <body>
 
 <div class="container">
+    <!message display section>
+    <div th:if="${message}" class="alert alert-info" role="alert">
+        <span th:text="${message}"></span>
+    </div>
     <h1 style="text-align: center;">Sunny Sneaker Shop</h1>
     <hr>
     <h2>Sneaker Accessories</h2>
