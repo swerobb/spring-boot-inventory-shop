@@ -56,6 +56,10 @@ public class PartServiceImpl implements PartService{
 
     @Override
     public void save(Part thePart) {
+            //validation to ensure inventory is within the min and max range
+        if (!thePart.isInvValid()){
+            throw new RuntimeException("Inventory must be between min and max values");
+        }
             partRepository.save(thePart);
 
     }

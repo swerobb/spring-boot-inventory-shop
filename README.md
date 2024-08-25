@@ -10,9 +10,6 @@
     FILE NAME   
         mainscreen.html
 
-    LINE NUMBERS 
-        13 - 17, 18, 19, 25, 57
-
     CHANGES MADE
         Lines 13 to 17, I added a style rule to set the backgound color to blanchedalmond
         Line 18 edited the title shown on the browser tab  to "Sunny Sneakers"
@@ -32,13 +29,7 @@
         about.html
         mainscreen.html
         AboutController.java
-    
-    LINE NUMBERS
-        1 - 26 on about.html
-        95-99 on mainscreen.html
-        1-13 on AboutController.java
-        
-    
+
     CHANGES MADE
          In path /main/resources/templates I created an about.html file
          On lines 21-23 on the about page I added a nav buton to redirect back to the main screen
@@ -55,9 +46,6 @@
 
     FILE NAME
           BootStrapData.java
-
-    LINE NUMBERS
-          44-127 on BootStrapData.java
 
     CHANGES MADE
           On line 43 added an if statement to check if the partRepository and productRepository are empty before adding sample inventory
@@ -90,14 +78,6 @@
             PriceProductValidator.java
             ProductService.java
             ProductServiceImpl.java
-            
-            
-
-        LINE NUMBERS
-            15,91-94 on mainscreen.html
-            58-82 on MainScreenController.java
-            16, 18 on ProductService.java
-            32, 44 on ProductServiceImpl.java
 
         CHANGES MADE
             *In AddPartController.java
@@ -154,17 +134,64 @@
                 On line 35 simplified the 'findById' method by updating it to return an 'Optional<Product>' and accept a Long parameter
                 On line 46 the deleteById methods parameter was updated to accept a Long and removed the cast from int to Long 
             
-            
-            
 
-### SECTION  G NOTES
-G.  Modify the parts to track maximum and minimum inventory by doing the following:
-•  Add additional fields to the part entity for maximum and minimum inventory.
-•  Modify the sample inventory to include the maximum and minimum fields.
-•  Add to the In housePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
-•  Rename the file the persistent storage is saved to.
-•  Modify the code to enforce that the inventory is between or at the minimum and maximum value.
+### 
+    SECTION  G 
+*G.  Modify the parts to track maximum and minimum inventory by doing the following:*
 
+*•  Add additional fields to the part entity for maximum and minimum inventory.*
+
+*•  Modify the sample inventory to include the maximum and minimum fields.*
+
+*•  Add to the In housePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.*
+
+*•  Rename the file the persistent storage is saved to.*
+
+*•  Modify the code to enforce that the inventory is between or at the minimum and maximum value.*
+
+                SECTION G NOTES
+
+    FILE NAMES  
+        BootStrapData.java
+        InHousePartForm.html
+        OutsourcedPartForm.html
+        Part.java
+        PartServiceImpl.java
+
+    CHANGES MADE 
+
+        *In BootStrapData.java
+                On line 51 set the minimum inventory amount for part1 of the Outsourced object 
+                On line 52 set the maximum inventory amount for part1 of the Outsourced object 
+                On line 60 set the minimum inventory amount for part2 of the Outsourced object 
+                On line 61 set the maximum inventory amount for part2 of the Outsourced object 
+                On line 69 set the minimum inventory amount for part3 of the Outsourced object 
+                On line 70 set the maximum inventory amount for part3 of the Outsourced object 
+                On line 78 set the minimum inventory amount for part4 of the Outsourced object 
+                On line 79 set the maximum inventory amount for part4 of the Outsourced object 
+                On line 87 set the minimum inventory amount for part5 of the Outsourced object 
+                On line 88 set the maximum inventory amount for part6 of the Outsourced object 
+
+        *In InHousePartForm
+                On line 26 added an input field for entering the minimum inventory value with the placeholder "Minimum Inventory"
+                On line 27 added an error message if a validation error for minimum inventory value occurs
+                On line 29 added an input field for entering the maximum inventory value with the placeholder "Maximum Inventory"
+                On line 30 added an error message if a validation error for maximum inventory value occurs
+       
+         *In OutSourcedPartForm
+                On line 27 added an input field for entering the minimum inventory value with the placeholder "Minimum Inventory"
+                On line 28 added an error message if a validation error for minimum inventory value occurs
+                On line 30 added an input field for entering the maximum inventory value with the placeholder "Maximum Inventory"
+                On line 31 added an error message if a validation error for maximum inventory value occurs
+
+        *In Part.java
+                On lines 32-37 Added two new fields, minInv and maxInv to the Part class.These fields are annotated with @Column(nullable = true) to show that they can accept null values in the database
+                On line 40 added parameters minInv and maxInv to the constructor to allow these fields to be initialized when a new Part object is created
+                On lines 55-69 created getters and setters for minInv and maxInv
+                On lines 72 -73 created a method to validate if inventory is within the min-max range
+
+        *In PartServiceImpl.java
+                On lines 60-61 added a validation step before saving a Part object to the database
 
 ### SECTION H NOTES
 H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
