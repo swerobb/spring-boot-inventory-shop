@@ -193,12 +193,43 @@
         *In PartServiceImpl.java
                 On lines 60-61 added a validation step before saving a Part object to the database.
 
-### SECTION H NOTES
-H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
-•  Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
-•  Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
-•  Display error messages when adding and updating parts if the inventory is greater than the maximum.
+### 
+    SECTION H 
 
+*H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:*
+
+*•  Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.*
+
+*•  Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.*
+
+*•  Display error messages when adding and updating parts if the inventory is greater than the maximum.*
+
+              SECTION H NOTES
+
+    FILE NAME
+        AddInHousePartController.java
+        AddOutSourcedPartController.java
+        EnufPartsValidator.java
+        Part.java 
+        BootstrapData.java
+
+    CHANGES MADE
+        *In AddInhousePartController.java
+                On lines 42-47 added logic to check if inventory is less than min inventory or greater than invetory.If either condition is met then an error message is added to BindingResult object
+       
+         *In AddOutSourcedPartController.java
+                On lines 43-48 added logic to check if inventory is less than min inventory or greater than invetory.If either condition is met then an error message is added to BindingResult object
+        
+        *In EnufPartsValidator.java
+                On line 36 added code to calculate the change (reduction) in inventory if the product object is updated
+                On line 37 added a conditional check to see if the inventory reduction would cause any of the parts' inventory to drop below their minimum required inventory level
+                On lines 38-41 added constraint violation handling if the case where the inventory reduction would lead to an invalid state by creating a custom validation error
+      
+        *In Part.java
+                On line 51 corrected prior typo, fixed it by assigning the value of minInv to minInv
+                On line 52 corrected prior typo, fixed it by assigning the value of maxInv to maxInv
+        *In BootstrapData.java
+                Lines 49,51,60,69,76,78,85, 87 edited the parts values for setInv and setMinInv
 
 ### SECTION I NOTES
 I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.

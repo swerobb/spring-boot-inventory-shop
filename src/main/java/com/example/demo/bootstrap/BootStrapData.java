@@ -46,9 +46,9 @@ public class BootStrapData implements CommandLineRunner {
             OutsourcedPart part1 = new OutsourcedPart();
             part1.setCompanyName("Sunny Sneakers Co.");
             part1.setName("Sneaker Laces");
-            part1.setInv(100);
+            part1.setInv(90);
             part1.setPrice(5.0);
-            part1.setMinInv(50);
+            part1.setMinInv(25);
             part1.setMaxInv(100);
             outsourcedPartRepository.save(part1);
 
@@ -57,7 +57,7 @@ public class BootStrapData implements CommandLineRunner {
             part2.setName("Shoe Cleaner");
             part2.setInv(50);
             part2.setPrice(12.0);
-            part2.setMinInv(50);
+            part2.setMinInv(25);
             part2.setMaxInv(100);
             outsourcedPartRepository.save(part2);
 
@@ -66,25 +66,25 @@ public class BootStrapData implements CommandLineRunner {
             part3.setName("Shoe Inserts");
             part3.setInv(30);
             part3.setPrice(8.0);
-            part3.setMinInv(50);
+            part3.setMinInv(25);
             part3.setMaxInv(100);
             outsourcedPartRepository.save(part3);
 
             OutsourcedPart part4 = new OutsourcedPart();
             part4.setCompanyName("Sunny Sneakers Co.");
             part4.setName("Shoe Grip Pads");
-            part4.setInv(20);
+            part4.setInv(30);
             part4.setPrice(7.0);
-            part4.setMinInv(50);
+            part4.setMinInv(25);
             part4.setMaxInv(100);
             outsourcedPartRepository.save(part4);
 
             OutsourcedPart part5 = new OutsourcedPart();
             part5.setCompanyName("Sunny Sneakers Co.");
             part5.setName("Shoe Polish");
-            part5.setInv(40);
+            part5.setInv(45);
             part5.setPrice(6.0);
-            part5.setMinInv(50);
+            part5.setMinInv(25);
             part5.setMaxInv(100);
             outsourcedPartRepository.save(part5);
 

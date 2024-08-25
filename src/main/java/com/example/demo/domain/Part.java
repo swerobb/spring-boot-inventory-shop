@@ -48,8 +48,8 @@ public abstract class Part implements Serializable {
         this.name = name;
         this.price = price;
         this.inv = inv;
-        this.inv = minInv;
-        this.inv = maxInv;
+        this.minInv = minInv;
+        this.maxInv = maxInv;
     }
     // Getters and Setters for minInv and maxInv
     public int getMinInv() {
