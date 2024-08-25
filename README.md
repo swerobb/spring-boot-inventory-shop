@@ -191,7 +191,7 @@
                 On lines 72 -73 created a method to validate if inventory is within the min-max range
 
         *In PartServiceImpl.java
-                On lines 60-61 added a validation step before saving a Part object to the database
+                On lines 60-61 added a validation step before saving a Part object to the database.
 
 ### SECTION H NOTES
 H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
