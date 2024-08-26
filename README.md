@@ -1,11 +1,10 @@
 # READ ME FILE FOR D287 JAVA FRAMEWORKS PROJECT
 
-    SECTION C 
+#### SECTION C
 *C. Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.*
 *Note: Do not remove any elements that were included in the screen. You may add any additional elements you would like or any images, colors, and styles, although it is not required.*
 
-             
-           SECTION C NOTES
+                                        SECTION C NOTES
 
     FILE NAME   
         mainscreen.html
@@ -16,14 +15,12 @@
         Line 23 edited the H1 heading name to "Sunny Sneaker Shop"
         Line 23 added a style attribute to center the H1 heading
         Line 25 changed h2 heading to "Sneaker Accessories"
-        Line 57 changed h2 heading to "Sneakers" 
+        Line 57 changed h2 heading to "Sneakers"
 
-
-###
-    SECTION  D 
+#### SECTION  D 
 *D. Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.*
 
-           SECTION D NOTES
+                                        SECTION D NOTES
 
     FIlE NAMES
         about.html
@@ -35,14 +32,13 @@
          On lines 21-23 on the about page I added a nav buton to redirect back to the main screen
          On lines 95-99 on the main screen I added a nav button that redirects to the about page
          In path /src/main/java/controllers I created AboutController file to handle the about page
-### 
-    SECTION  E 
 
+#### SECTION  E
 *E. Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.*
 
 *Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part.*
     
-            SECTION E NOTES
+                                        SECTION E NOTES
 
     FILE NAME
           BootStrapData.java
@@ -53,10 +49,7 @@
           On lines 82-118 created instances of the Product class, represents sneaker products
           On line 112 I created a print statement to the console to verify the inventory was added to the database
 
-
-###
-    SECTION  F NOTES 
-
+#### SECTION  F
 *F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:*
 
 *- The “Buy Now” button must be next to the buttons that update and delete products.*
@@ -65,7 +58,7 @@
 
 *- Display a message that indicates the success or failure of a purchase.*
     
-               SECTION F NOTES
+                                        SECTION F NOTES
 
         FILE NAMES
             AddPartController.java
@@ -135,8 +128,7 @@
                 On line 46 the deleteById methods parameter was updated to accept a Long and removed the cast from int to Long 
             
 
-### 
-    SECTION  G 
+#### SECTION  G 
 *G.  Modify the parts to track maximum and minimum inventory by doing the following:*
 
 *•  Add additional fields to the part entity for maximum and minimum inventory.*
@@ -149,7 +141,7 @@
 
 *•  Modify the code to enforce that the inventory is between or at the minimum and maximum value.*
 
-                SECTION G NOTES
+                                        SECTION G NOTES
 
     FILE NAMES  
         BootStrapData.java
@@ -193,9 +185,7 @@
         *In PartServiceImpl.java
                 On lines 60-61 added a validation step before saving a Part object to the database.
 
-### 
-    SECTION H 
-
+#### SECTION H
 *H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:*
 
 *•  Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.*
@@ -204,7 +194,7 @@
 
 *•  Display error messages when adding and updating parts if the inventory is greater than the maximum.*
 
-              SECTION H NOTES
+                                        SECTION H NOTES
 
     FILE NAME
         AddInHousePartController.java
@@ -231,12 +221,10 @@
         *In BootstrapData.java
                 Lines 49,51,60,69,76,78,85, 87 edited the parts values for setInv and setMinInv
 
-### 
-SECTION I 
-
+#### SECTION I
 *I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.*
 
-           SECTION I NOTES
+                                        SECTION I NOTES
 
     FILE NAME
         PartTest.java
@@ -245,7 +233,13 @@ SECTION I
         On line 10 added a static import to use the assertThrows method directly in your JUnit 5 test cases
         On line 104-144 added 2 unit tests (testMinInventory and testMaxInventory) to check that the inventory of the Part object does not fall below the defined minimum inventory and does not excced the maximum inventory.an IllegalArgumentException will be thrown and isInvValid() called if conditions are not met
 
-### 
-    SECTION J 
-
+#### SECTION J
 *J.  Remove the class files for any unused validators in order to clean your code.*
+
+                                        SECTION J NOTES
+    FILE NAME
+        DeletePartValidator.java
+
+    CHANGES MADE
+         Removed entire file since it was unused to clean up code
+        
