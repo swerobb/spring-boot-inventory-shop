@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Project: demoDarbyFrameworks2-master
@@ -99,6 +100,47 @@ class PartTest {
         assertEquals(inv,partIn.getInv());
         partOut.setInv(inv);
         assertEquals(inv,partOut.getInv());
+    }
+    @Test
+    void testMinInventory(){
+        int minInv= 5;
+        partIn.setInv(minInv);
+        partIn.setInv(minInv);
+        assertEquals(minInv,partIn.getInv());
+        partIn.setInv(minInv -1);
+        assertThrows(IllegalArgumentException.class, () -> {
+            partIn.isInvValid();
+        });
+
+        partOut.setMinInv(minInv);
+        partOut.setInv(minInv);
+        assertEquals(minInv,partOut.getInv());
+        partOut.setInv(minInv -1);
+        assertThrows(IllegalArgumentException.class, () -> {
+            partOut.isInvValid();
+        });
+    }
+
+    @Test
+    void testMaxInventory(){
+        int maxInv= 10;
+        partIn.setMaxInv(maxInv);
+        partIn.setInv(maxInv);
+        assertEquals(maxInv,partIn.getInv());
+
+        partIn.setInv(maxInv + 1);
+        assertThrows(IllegalArgumentException.class, () -> {
+            partIn.isInvValid();
+        });
+
+        partOut.setMaxInv(maxInv);
+        partOut.setInv(maxInv);
+        assertEquals(maxInv,partOut.getInv());
+
+        partOut.setInv(maxInv + 1);
+        assertThrows(IllegalArgumentException.class, () -> {
+            partOut.isInvValid();
+        });
     }
 
     @Test

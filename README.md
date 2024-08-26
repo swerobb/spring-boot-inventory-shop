@@ -231,9 +231,21 @@
         *In BootstrapData.java
                 Lines 49,51,60,69,76,78,85, 87 edited the parts values for setInv and setMinInv
 
-### SECTION I NOTES
-I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
+### 
+SECTION I 
 
+*I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.*
 
-### SECTION J NOTES
-J.  Remove the class files for any unused validators in order to clean your code.
+           SECTION I NOTES
+
+    FILE NAME
+        PartTest.java
+
+    CHANGES MADE
+        On line 10 added a static import to use the assertThrows method directly in your JUnit 5 test cases
+        On line 104-144 added 2 unit tests (testMinInventory and testMaxInventory) to check that the inventory of the Part object does not fall below the defined minimum inventory and does not excced the maximum inventory.an IllegalArgumentException will be thrown and isInvValid() called if conditions are not met
+
+### 
+    SECTION J 
+
+*J.  Remove the class files for any unused validators in order to clean your code.*
